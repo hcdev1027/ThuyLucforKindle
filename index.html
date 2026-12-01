@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Ôn tập Thủy lực - Kindle E-Ink</title>
 <style>
@@ -23,7 +23,7 @@ html, body {
   overflow: hidden;
   background-color: #FFFFFF;
   color: #000000;
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
   line-height: 1.35;
 }
@@ -737,22 +737,146 @@ button:disabled {
     return out;
   }
 
+  var VI_BASE_MAP = {
+    'a\u0306': '\u0103', 'A\u0306': '\u0102',
+    'a\u0302': '\u00e2', 'A\u0302': '\u00c2',
+    'e\u0302': '\u00ea', 'E\u0302': '\u00ca',
+    'o\u0302': '\u00f4', 'O\u0302': '\u00d4',
+    'o\u031b': '\u01a1', 'O\u031b': '\u01a0',
+    'u\u031b': '\u01b0', 'U\u031b': '\u01af'
+  };
+
+  var VI_TONE_MAP = {
+    'a': ['\u00e0', '\u00e1', '\u1ea3', '\u00e3', '\u1ea1'],
+    'A': ['\u00c0', '\u00c1', '\u1ea2', '\u00c3', '\u1ea0'],
+    '\u0103': ['\u1eb1', '\u1eaf', '\u1eb3', '\u1eb5', '\u1eb7'],
+    '\u0102': ['\u1eb0', '\u1eae', '\u1eb2', '\u1eb4', '\u1eb6'],
+    '\u00e2': ['\u1ea7', '\u1ea5', '\u1ea9', '\u1eab', '\u1ead'],
+    '\u00c2': ['\u1ea6', '\u1ea4', '\u1ea8', '\u1eaa', '\u1eac'],
+    'e': ['\u00e8', '\u00e9', '\u1ebb', '\u1ebd', '\u1eb9'],
+    'E': ['\u00c8', '\u00c9', '\u1eba', '\u1ebc', '\u1eb8'],
+    '\u00ea': ['\u1ec1', '\u1ebf', '\u1ec3', '\u1ec5', '\u1ec7'],
+    '\u00ca': ['\u1ec0', '\u1ebe', '\u1ec2', '\u1ec4', '\u1ec6'],
+    'i': ['\u00ec', '\u00ed', '\u1ec9', '\u0129', '\u1ecb'],
+    'I': ['\u00cc', '\u00cd', '\u1ec8', '\u0128', '\u1eca'],
+    'o': ['\u00f2', '\u00f3', '\u1ecf', '\u00f5', '\u1ecd'],
+    'O': ['\u00d2', '\u00d3', '\u1ece', '\u00d5', '\u1ecc'],
+    '\u00f4': ['\u1ed3', '\u1ed1', '\u1ed5', '\u1ed7', '\u1ed9'],
+    '\u00d4': ['\u1ed2', '\u1ed0', '\u1ed4', '\u1ed6', '\u1ed8'],
+    '\u01a1': ['\u1edd', '\u1edb', '\u1edf', '\u1ee1', '\u1ee3'],
+    '\u01a0': ['\u1edc', '\u1eda', '\u1ede', '\u1ee0', '\u1ee2'],
+    'u': ['\u00f9', '\u00fa', '\u1ee7', '\u0169', '\u1ee5'],
+    'U': ['\u00d9', '\u00da', '\u1ee6', '\u0168', '\u1ee4'],
+    '\u01b0': ['\u1eeb', '\u1ee9', '\u1eed', '\u1eef', '\u1ef1'],
+    '\u01af': ['\u1eea', '\u1ee8', '\u1eec', '\u1eee', '\u1ef0'],
+    'y': ['\u1ef3', '\u00fd', '\u1ef7', '\u1ef9', '\u1ef5'],
+    'Y': ['\u1ef2', '\u00dd', '\u1ef6', '\u1ef8', '\u1ef4']
+  };
+
+  var VI_TONE_IDX = {
+    '\u0300': 0,
+    '\u0301': 1,
+    '\u0309': 2,
+    '\u0303': 3,
+    '\u0323': 4
+  };
+
+  function nfdToNfc(str) {
+    var s = String(str || '');
+    var out = '';
+    var i = 0;
+    var ch, next, next2, pair, toneIdx, arr;
+    while (i < s.length) {
+      ch = s.charAt(i);
+      next = (i + 1 < s.length) ? s.charAt(i + 1) : '';
+      next2 = (i + 2 < s.length) ? s.charAt(i + 2) : '';
+
+      if (next && (next === '\u0302' || next === '\u0306' || next === '\u031b')) {
+        pair = VI_BASE_MAP[ch + next];
+        if (pair) {
+          ch = pair;
+          i += 2;
+          if (next2 && VI_TONE_IDX.hasOwnProperty(next2)) {
+            arr = VI_TONE_MAP[ch];
+            if (arr) {
+              ch = arr[VI_TONE_IDX[next2]];
+              i += 1;
+            }
+          }
+          out += ch;
+          continue;
+        }
+      }
+
+      if (next && VI_TONE_IDX.hasOwnProperty(next)) {
+        if (next2 && (next2 === '\u0302' || next2 === '\u0306' || next2 === '\u031b')) {
+          pair = VI_BASE_MAP[ch + next2];
+          if (pair) {
+            arr = VI_TONE_MAP[pair];
+            if (arr) {
+              out += arr[VI_TONE_IDX[next]];
+              i += 3;
+              continue;
+            }
+          }
+        }
+        arr = VI_TONE_MAP[ch];
+        if (arr) {
+          out += arr[VI_TONE_IDX[next]];
+          i += 2;
+          continue;
+        }
+      }
+
+      out += ch;
+      i += 1;
+    }
+    return out;
+  }
+
+  function cleanDisplayText(str) {
+    var s = nfdToNfc(str);
+    var prev;
+    do {
+      prev = s;
+      s = s.replace(/&amp;/gi, '&');
+      s = s.replace(/&gt;/gi, '>');
+      s = s.replace(/&lt;/gi, '<');
+      s = s.replace(/&deg;|&#176;/gi, '\u00b0');
+    } while (s !== prev);
+    s = s.replace(/<br\s*\/?>/gi, '<br>');
+    s = s.replace(/\r\n|\r|\n/g, '<br>');
+    return s;
+  }
+
+  function escapeTextSegment(seg) {
+    var s = String(seg || '');
+    s = s.replace(/<br>/gi, '[[BR_TAG]]');
+    s = s.replace(/<sub>/gi, '[[SUB_OPEN]]').replace(/<\/sub>/gi, '[[SUB_CLOSE]]');
+    s = s.replace(/<sup>/gi, '[[SUP_OPEN]]').replace(/<\/sup>/gi, '[[SUP_CLOSE]]');
+    s = escapeHtml(s);
+    s = s.replace(/\[\[BR_TAG\]\]/g, '<br>');
+    s = s.replace(/\[\[SUB_OPEN\]\]/g, '<sub>').replace(/\[\[SUB_CLOSE\]\]/g, '</sub>');
+    s = s.replace(/\[\[SUP_OPEN\]\]/g, '<sup>').replace(/\[\[SUP_CLOSE\]\]/g, '</sup>');
+    return s;
+  }
+
   function formatText(raw) {
-    var s = String(raw || '');
+    var s = cleanDisplayText(raw);
     var out = '';
     var i = 0;
     var nextDollar, closeDollar, mathRaw;
     while (i < s.length) {
       nextDollar = s.indexOf('$', i);
       if (nextDollar === -1) {
-        out += escapeHtml(s.substring(i));
+        out += escapeTextSegment(s.substring(i));
         break;
       }
-      out += escapeHtml(s.substring(i, nextDollar));
+      out += escapeTextSegment(s.substring(i, nextDollar));
       if (s.charAt(nextDollar + 1) === '$') {
         closeDollar = s.indexOf('$$', nextDollar + 2);
         if (closeDollar === -1) {
-          out += escapeHtml(s.substring(nextDollar));
+          out += escapeTextSegment(s.substring(nextDollar));
           break;
         }
         mathRaw = s.substring(nextDollar + 2, closeDollar);
@@ -761,7 +885,7 @@ button:disabled {
       } else {
         closeDollar = s.indexOf('$', nextDollar + 1);
         if (closeDollar === -1) {
-          out += escapeHtml(s.substring(nextDollar));
+          out += escapeTextSegment(s.substring(nextDollar));
           break;
         }
         mathRaw = s.substring(nextDollar + 1, closeDollar);
