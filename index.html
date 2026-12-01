@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn tập Thủy lực - Kindle E-Ink</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+button {
+  font-family: inherit;
+  color: #000000;
+  background-color: #FFFFFF;
+  border: 2px solid #000000;
+  cursor: pointer;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:disabled {
+  border-style: dashed;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+/* Home screen */
+.home-head {
+  border-bottom: 2px solid #000000;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.home-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.home-sub {
+  font-size: 14px;
+}
+
+.home-list {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ch-box {
+  border: 2px solid #000000;
+  padding: 4px 6px;
+  margin-bottom: 4px;
+}
+
+.ch-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ch-btns {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  width: 100%;
+}
+
+.sec-btn {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 50%;
+  flex: 1 1 50%;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.sec-btn + .sec-btn {
+  margin-left: 6px;
+}
+
+.sec-btn small {
+  display: block;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+/* Quiz Header */
+.q-bar {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 5px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.q-bar-btn {
+  min-height: 44px;
+  padding: 4px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.q-meta {
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Question Content */
+.q-body {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.q-text {
+  font-size: 18px;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.has-img .q-text {
+  font-size: 16px;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.q-img-wrap {
+  text-align: center;
+  -webkit-flex-shrink: 1;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+
+.q-img {
+  display: block;
+  margin: 4px auto;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  -webkit-filter: grayscale(100%) contrast(120%);
+  filter: grayscale(100%) contrast(120%);
+  border: 2px solid #000000;
+  cursor: pointer;
+}
+
+.q-img-cap {
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+/* Options */
+.q-opts {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.opt-btn {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 18px;
+  line-height: 1.25;
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.has-img .opt-btn {
+  min-height: 38px;
+  padding: 5px 8px;
+  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.opt-btn.inverted {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.opt-btn.selected-pending {
+  border-width: 4px;
+  font-weight: bold;
+}
+
+.opt-tag {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.q-fb-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-top: 2px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.q-fb {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.q-action-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.has-img .q-action-btn {
+  min-height: 38px;
+  padding: 4px 10px;
+  font-size: 15px;
+}
+
+.open-ans-box {
+  border: 2px solid #000000;
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* Navigation Footer */
+.q-nav {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  border-top: 2px solid #000000;
+  padding-top: 6px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  min-height: 46px;
+  padding: 6px 12px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 0;
+  flex: 1 1 0;
+}
+
+.nav-btn + .nav-btn {
+  margin-left: 6px;
+}
+
+.nav-btn.primary {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+/* Inline Math */
+.frac {
+  display: inline-block;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.05;
+  margin: 0 2px;
+}
+.frac .num {
+  display: block;
+  border-bottom: 1px solid currentColor;
+  padding: 0 2px;
+}
+.frac .den {
+  display: block;
+  padding: 0 2px;
+}
+
+/* Image Zoom Overlay */
+#img-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background-color: #FFFFFF;
+  text-align: center;
+}
+
+.overlay-bar {
+  width: 100%;
+  background-color: #000000;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.overlay-img-box {
+  width: 100%;
+  height: 90%;
+  height: calc(100vh - 48px);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+#overlay-img {
+  max-width: 98vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  -webkit-filter: grayscale(100%) contrast(120%);
+  filter: grayscale(100%) contrast(120%);
+}
+
+/* Modal Overlay (Question Jump / Explanation) */
+#modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9998;
+  background-color: #FFFFFF;
+  color: #000000;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.modal-wrap {
+  width: 100%;
+  height: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.modal-head {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 6px;
+}
+
+.modal-body {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.jump-grid {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.jump-btn {
+  width: 46px;
+  height: 46px;
+  margin: 3px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 42px;
+  padding: 0;
+}
+
+.jump-btn.done {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.jump-btn.cur {
+  border-width: 4px;
+}
+
+.exp-item {
+  border: 2px solid #000000;
+  padding: 8px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div id="img-overlay" onclick="closeImgOverlay()">
+  <div class="overlay-bar">[ Chạm vào màn hình để đóng ảnh ]</div>
+  <div class="overlay-img-box">
+    <img id="overlay-img" src="" alt="Phóng to">
+  </div>
+</div>
+
+<div id="modal-overlay">
+  <div class="modal-wrap">
+    <div class="modal-head">
+      <strong id="modal-title"></strong>
+      <button class="q-bar-btn" onclick="closeModal()">[ Đóng ]</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="data/manifest.js"></script>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var imgOverlay = document.getElementById('img-overlay');
+  var overlayImg = document.getElementById('overlay-img');
+  var modalOverlay = document.getElementById('modal-overlay');
+  var modalTitle = document.getElementById('modal-title');
+  var modalBody = document.getElementById('modal-body');
+
+  var manifest = window.EXAM_MANIFEST || [];
+  var state = null;
+  var curIdx = 0;
+  var pendingSel = [];
+  var resetArmed = false;
+
+  function storageKey(ci, pi) {
+    return 'tl1:' + ci + '_' + pi;
+  }
+
+  function loadProgress(key) {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(key) : null;
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveProgress() {
+    if (!state) return;
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(state.key, JSON.stringify(state.results));
+      }
+    } catch (e) {
+      /* Ignore storage errors on restricted Kindle browsers */
+    }
+  }
+
+  function countKeys(obj) {
+    var c = 0;
+    var k;
+    for (k in obj) {
+      if (obj.hasOwnProperty(k)) c++;
+    }
+    return c;
+  }
+
+  function indexOfItem(arr, val) {
+    var i;
+    if (!arr) return -1;
+    for (i = 0; i < arr.length; i++) {
+      if (arr[i] === val) return i;
+    }
+    return -1;
+  }
+
+  function isOpenQuestion(q) {
+    return typeof q.a === 'string';
+  }
+
+  function isCorrect(q, ansArr) {
+    var i;
+    if (isOpenQuestion(q) || !ansArr || !q.a) return false;
+    if (ansArr.length !== q.a.length) return false;
+    for (i = 0; i < q.a.length; i++) {
+      if (indexOfItem(ansArr, q.a[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function readGroup(s, pos) {
+    var depth, start, end;
+    while (pos < s.length && s.charAt(pos) === ' ') pos++;
+    if (pos >= s.length) return { text: '', next: pos };
+    if (s.charAt(pos) === '{') {
+      depth = 1;
+      start = pos + 1;
+      pos++;
+      while (pos < s.length && depth > 0) {
+        if (s.charAt(pos) === '{') depth++;
+        else if (s.charAt(pos) === '}') depth--;
+        pos++;
+      }
+      end = pos - 1;
+      return { text: s.substring(start, end), next: pos };
+    }
+    return { text: s.charAt(pos), next: pos + 1 };
+  }
+
+  function parseMathExpr(expr) {
+    var out = '';
+    var i = 0;
+    var ch, cmd, g1, g2;
+    var symbols = {
+      'alpha': '&alpha;',
+      'beta': '&beta;',
+      'gamma': '&gamma;',
+      'delta': '&delta;',
+      'Delta': '&Delta;',
+      'epsilon': '&epsilon;',
+      'varepsilon': '&epsilon;',
+      'zeta': '&zeta;',
+      'eta': '&eta;',
+      'theta': '&theta;',
+      'lambda': '&lambda;',
+      'mu': '&mu;',
+      'nu': '&nu;',
+      'rho': '&rho;',
+      'sigma': '&sigma;',
+      'tau': '&tau;',
+      'varphi': '&phi;',
+      'phi': '&phi;',
+      'chi': '&chi;',
+      'omega': '&omega;',
+      'Omega': '&Omega;',
+      'pi': '&pi;',
+      'partial': '&part;',
+      'nabla': '&nabla;',
+      'cdot': '&middot;',
+      'times': '&times;',
+      'div': '&divide;',
+      'leq': '&le;',
+      'geq': '&ge;',
+      'neq': '&ne;',
+      'approx': '&approx;',
+      'cong': '&cong;',
+      'sim': '~',
+      'gg': '&gg;',
+      'sum': '&Sigma;',
+      'circ': '&deg;',
+      'ell': 'l',
+      'lbrack': '[',
+      'rbrack': ']'
+    };
+
+    while (i < expr.length) {
+      ch = expr.charAt(i);
+      if (ch === '\\') {
+        if (i + 1 < expr.length && (expr.charAt(i + 1) === ' ' || expr.charAt(i + 1) === ',' || expr.charAt(i + 1) === ';')) {
+          out += ' ';
+          i += 2;
+          continue;
+        }
+        cmd = '';
+        i++;
+        while (i < expr.length && /[a-zA-Z]/.test(expr.charAt(i))) {
+          cmd += expr.charAt(i);
+          i++;
+        }
+        if (cmd === 'text' || cmd === 'mathrm') {
+          g1 = readGroup(expr, i);
+          out += escapeHtml(g1.text);
+          i = g1.next;
+        } else if (cmd === 'frac') {
+          g1 = readGroup(expr, i);
+          g2 = readGroup(expr, g1.next);
+          out += '<span class="frac"><span class="num">' + parseMathExpr(g1.text) + '</span><span class="den">' + parseMathExpr(g2.text) + '</span></span>';
+          i = g2.next;
+        } else if (cmd === 'sqrt') {
+          g1 = readGroup(expr, i);
+          out += '&radic;(' + parseMathExpr(g1.text) + ')';
+          i = g1.next;
+        } else if (cmd === 'vec' || cmd === 'overrightarrow') {
+          g1 = readGroup(expr, i);
+          out += parseMathExpr(g1.text) + '&rarr;';
+          i = g1.next;
+        } else if (cmd === 'left' || cmd === 'right') {
+          /* skip sizing commands */
+        } else if (symbols[cmd]) {
+          out += symbols[cmd];
+        } else {
+          out += escapeHtml(cmd);
+        }
+      } else if (ch === '^') {
+        g1 = readGroup(expr, i + 1);
+        out += '<sup>' + parseMathExpr(g1.text) + '</sup>';
+        i = g1.next;
+      } else if (ch === '_') {
+        g1 = readGroup(expr, i + 1);
+        out += '<sub>' + parseMathExpr(g1.text) + '</sub>';
+        i = g1.next;
+      } else if (ch === '{' || ch === '}') {
+        i++;
+      } else {
+        out += escapeHtml(ch);
+        i++;
+      }
+    }
+    return out;
+  }
+
+  function formatText(raw) {
+    var s = String(raw || '');
+    var out = '';
+    var i = 0;
+    var nextDollar, closeDollar, mathRaw;
+    while (i < s.length) {
+      nextDollar = s.indexOf('$', i);
+      if (nextDollar === -1) {
+        out += escapeHtml(s.substring(i));
+        break;
+      }
+      out += escapeHtml(s.substring(i, nextDollar));
+      if (s.charAt(nextDollar + 1) === '$') {
+        closeDollar = s.indexOf('$$', nextDollar + 2);
+        if (closeDollar === -1) {
+          out += escapeHtml(s.substring(nextDollar));
+          break;
+        }
+        mathRaw = s.substring(nextDollar + 2, closeDollar);
+        out += parseMathExpr(mathRaw);
+        i = closeDollar + 2;
+      } else {
+        closeDollar = s.indexOf('$', nextDollar + 1);
+        if (closeDollar === -1) {
+          out += escapeHtml(s.substring(nextDollar));
+          break;
+        }
+        mathRaw = s.substring(nextDollar + 1, closeDollar);
+        out += parseMathExpr(mathRaw);
+        i = closeDollar + 1;
+      }
+    }
+    return out;
+  }
+
+  function clearDomMemory() {
+    var imgs = app.getElementsByTagName('img');
+    var i;
+    for (i = 0; i < imgs.length; i++) {
+      imgs[i].onload = null;
+      imgs[i].onclick = null;
+      imgs[i].src = '';
+    }
+    while (app.firstChild) {
+      app.removeChild(app.firstChild);
+    }
+  }
+
+  window.openImgOverlay = function (src) {
+    overlayImg.src = src;
+    imgOverlay.style.display = 'block';
+  };
+
+  window.closeImgOverlay = function () {
+    imgOverlay.style.display = 'none';
+    overlayImg.src = '';
+  };
+
+  window.closeModal = function () {
+    modalOverlay.style.display = 'none';
+    modalBody.innerHTML = '';
+  };
+
+  window.openJumpModal = function () {
+    var html = '<div class="jump-grid">';
+    var i, q, r, cls;
+    if (!state) return;
+    modalTitle.innerHTML = 'Chọn câu (' + state.questions.length + ' câu)';
+    for (i = 0; i < state.questions.length; i++) {
+      q = state.questions[i];
+      r = state.results[i];
+      cls = 'jump-btn';
+      if (r !== undefined) cls += ' done';
+      if (i === curIdx) cls += ' cur';
+      html += '<button class="' + cls + '" data-jump="' + i + '">' + q.n + '</button>';
+    }
+    html += '</div>';
+    modalBody.innerHTML = html;
+    modalOverlay.style.display = 'block';
+  };
+
+  window.openExpModal = function () {
+    var q = state.questions[curIdx];
+    var html = '';
+    var i, L, exp;
+    modalTitle.innerHTML = 'Giải thích câu ' + q.n;
+    if (q.explanations && q.explanations.length) {
+      for (i = 0; i < q.explanations.length; i++) {
+        exp = q.explanations[i];
+        if (exp && exp.replace(/\s+/g, '') !== '') {
+          L = 'ABCDEF'.charAt(i);
+          html += '<div class="exp-item"><strong>Đáp án ' + L + ':</strong> ' + formatText(exp) + '</div>';
+        }
+      }
+    }
+    if (!html) html = '<div class="exp-item">Không có giải thích chi tiết.</div>';
+    modalBody.innerHTML = html;
+    modalOverlay.style.display = 'block';
+  };
+
+  function fitQuestionImage() {
+    var img = document.getElementById('q-img-el');
+    var bar = document.getElementById('q-bar-el');
+    var qText = document.getElementById('q-text-el');
+    var qCap = document.getElementById('q-cap-el');
+    var qOpts = document.getElementById('q-opts-el');
+    var qFb = document.getElementById('q-fb-el');
+    var qNav = document.getElementById('q-nav-el');
+    var vh, used, avail;
+
+    if (!img) return;
+    vh = window.innerHeight || document.documentElement.clientHeight || 600;
+    used = 24; /* container padding and safety margin */
+    if (bar) used += bar.offsetHeight;
+    if (qText) used += qText.offsetHeight + 6;
+    if (qCap) used += qCap.offsetHeight + 4;
+    if (qOpts) used += qOpts.offsetHeight + 4;
+    if (qFb) used += qFb.offsetHeight + 4;
+    if (qNav) used += qNav.offsetHeight + 6;
+
+    avail = vh - used;
+    if (avail < 60) avail = 60;
+    img.style.maxHeight = avail + 'px';
+  }
+
+  function renderHome() {
+    var totalQ = 0;
+    var i, j, ch, sec, doneCount, html;
+    state = null;
+    clearDomMemory();
+
+    for (i = 0; i < manifest.length; i++) {
+      for (j = 0; j < manifest[i].sections.length; j++) {
+        totalQ += manifest[i].sections[j].count || 0;
+      }
+    }
+
+    html = '<div class="home-head">' +
+      '<div class="home-title">Ôn tập Thủy lực (Kindle E-Ink)</div>' +
+      '<div class="home-sub">' + totalQ + ' câu hỏi - ' + manifest.length + ' chương. Tiến độ tự động lưu.</div>' +
+      '</div><div class="home-list">';
+
+    for (i = 0; i < manifest.length; i++) {
+      ch = manifest[i];
+      html += '<div class="ch-box"><div class="ch-title">' + escapeHtml(ch.partTitle) + '</div><div class="ch-btns">';
+      for (j = 0; j < ch.sections.length; j++) {
+        sec = ch.sections[j];
+        doneCount = countKeys(loadProgress(storageKey(i, j)));
+        html += '<button class="sec-btn" data-ci="' + i + '" data-pi="' + j + '">' +
+          escapeHtml(sec.title) +
+          '<small>' + doneCount + ' / ' + (sec.count || 0) + ' câu</small></button>';
+      }
+      html += '</div></div>';
+    }
+    html += '</div>';
+    app.innerHTML = html;
+  }
+
+  function renderQuestion() {
+    var q = state.questions[curIdx];
+    var res = state.results[curIdx];
+    var done = (res !== undefined);
+    var openQ = isOpenQuestion(q);
+    var multi = (!openQ && q.a.length > 1);
+    var hasImg = (q.i && q.i.length > 0);
+    var okCount = 0;
+    var totCount = 0;
+    var k, idx, i, L, cls, tag, optsHtml, fbHtml, hasExp, html, imgEl;
+
+    clearDomMemory();
+
+    for (k in state.results) {
+      if (state.results.hasOwnProperty(k)) {
+        idx = parseInt(k, 10);
+        if (!isOpenQuestion(state.questions[idx])) {
+          totCount++;
+          if (isCorrect(state.questions[idx], state.results[k])) {
+            okCount++;
+          }
+        }
+      }
+    }
+
+    optsHtml = '';
+    if (openQ) {
+      if (done) {
+        optsHtml = '<div class="open-ans-box">[ĐÁP ÁN]: ' + formatText(q.a) + '</div>';
+      } else {
+        optsHtml = '<button class="q-action-btn" data-act="reveal">Xem đáp án</button>';
+      }
+    } else {
+      for (i = 0; i < q.o.length; i++) {
+        L = 'ABCDEF'.charAt(i);
+        cls = 'opt-btn';
+        tag = L + '.';
+        if (done) {
+          if (indexOfItem(q.a, L) !== -1) {
+            cls += ' inverted';
+            tag = '[ĐÚNG] ' + L + '.';
+          } else if (indexOfItem(res, L) !== -1) {
+            cls += ' inverted';
+            tag = '[SAI] ' + L + '.';
+          }
+        } else if (indexOfItem(pendingSel, L) !== -1) {
+          cls += ' selected-pending';
+          tag = '[CHỌN] ' + L + '.';
+        }
+        optsHtml += '<button class="' + cls + '" data-opt="' + L + '"><span class="opt-tag">' + tag + '</span>' + formatText(q.o[i]) + '</button>';
+      }
+      if (multi && !done) {
+        optsHtml += '<button class="q-action-btn" data-act="check"' + (pendingSel.length ? '' : ' disabled') + '>Kiểm tra (' + q.a.length + ' đáp án)</button>';
+      }
+    }
+
+    hasExp = false;
+    if (done && q.explanations && q.explanations.length) {
+      for (i = 0; i < q.explanations.length; i++) {
+        if (q.explanations[i] && q.explanations[i].replace(/\s+/g, '') !== '') {
+          hasExp = true;
+          break;
+        }
+      }
+    }
+
+    fbHtml = '';
+    if (done && !openQ) {
+      fbHtml = '<div id="q-fb-el" class="q-fb-row"><span class="q-fb">' +
+        (isCorrect(q, res) ? '[ĐÚNG] Chính xác!' : '[SAI] Đáp án đúng: ' + q.a.join(', ')) +
+        '</span>' +
+        (hasExp ? '<button class="q-bar-btn" data-act="exp">Giải thích</button>' : '') +
+        '</div>';
+    } else if (done && openQ && hasExp) {
+      fbHtml = '<div id="q-fb-el" class="q-fb-row"><span class="q-fb"></span><button class="q-bar-btn" data-act="exp">Giải thích</button></div>';
+    }
+
+    html = '<div id="q-bar-el" class="q-bar">' +
+      '<button class="q-bar-btn" data-act="home">&larr; Chương</button>' +
+      '<button class="q-bar-btn" data-act="jump">Câu ' + q.n + '/' + state.questions.length + ' (Đúng ' + okCount + '/' + totCount + ')</button>' +
+      '</div>' +
+      '<div class="q-body' + (hasImg ? ' has-img' : '') + '">' +
+      '<div id="q-text-el" class="q-text"><strong>Câu ' + q.n + ':</strong> ' + formatText(q.t) + '</div>' +
+      (hasImg ? '<div class="q-img-wrap"><img id="q-img-el" class="q-img" src="' + escapeHtml(q.i[0]) + '" alt="Hình minh họa"><div id="q-cap-el" class="q-img-cap">(Chạm vào ảnh để phóng to)</div></div>' : '') +
+      '<div id="q-opts-el" class="q-opts">' + optsHtml + '</div>' +
+      fbHtml +
+      '</div>' +
+      '<div id="q-nav-el" class="q-nav">' +
+      '<button class="nav-btn" data-go="' + (curIdx - 1) + '"' + (curIdx > 0 ? '' : ' disabled') + '>Câu trước</button>' +
+      '<button class="nav-btn" data-act="reset">' + (resetArmed ? 'Bấm nữa để xóa' : 'Làm lại') + '</button>' +
+      '<button class="nav-btn primary" data-go="' + (curIdx + 1) + '"' + (curIdx < state.questions.length - 1 ? '' : ' disabled') + '>Câu sau</button>' +
+      '</div>';
+
+    app.innerHTML = html;
+
+    if (hasImg) {
+      imgEl = document.getElementById('q-img-el');
+      if (imgEl) {
+        imgEl.onclick = function () {
+          openImgOverlay(q.i[0]);
+        };
+        imgEl.onload = function () {
+          fitQuestionImage();
+        };
+        fitQuestionImage();
+        setTimeout(fitQuestionImage, 60);
+      }
+    }
+  }
+
+  function goToQuestion(idx) {
+    if (!state || idx < 0 || idx >= state.questions.length) return;
+    curIdx = idx;
+    pendingSel = [];
+    resetArmed = false;
+    renderQuestion();
+  }
+
+  function loadSection(ci, pi) {
+    var ch = manifest[ci];
+    var sec = ch.sections[pi];
+    var key = storageKey(ci, pi);
+    var oldSc = document.getElementById('q-script');
+    var sc;
+
+    if (oldSc && oldSc.parentNode) {
+      oldSc.parentNode.removeChild(oldSc);
+    }
+    window.CURRENT_QUESTIONS = [];
+    sc = document.createElement('script');
+    sc.id = 'q-script';
+    sc.src = sec.file;
+    sc.onload = function () {
+      var qs = window.CURRENT_QUESTIONS || [];
+      var firstUnanswered = 0;
+      var saved = loadProgress(key);
+      var i;
+      if (!qs.length) {
+        alert('Chưa có câu hỏi trong mục này.');
+        return;
+      }
+      for (i = 0; i < qs.length; i++) {
+        if (saved[i] === undefined) {
+          firstUnanswered = i;
+          break;
+        }
+      }
+      state = { chapter: ch, section: sec, key: key, questions: qs, results: saved };
+      goToQuestion(firstUnanswered);
+    };
+    sc.onerror = function () {
+      alert('Không thể nạp file dữ liệu: ' + sec.file);
+    };
+    document.body.appendChild(sc);
+  }
+
+  function findButton(target) {
+    var el = target;
+    while (el && el !== document) {
+      if (el.tagName && el.tagName.toUpperCase() === 'BUTTON') return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  app.onclick = function (e) {
+    var ev = e || window.event;
+    var btn = findButton(ev.target || ev.srcElement);
+    var ci, pi, go, act, opt, q, pos;
+
+    if (!btn) return;
+    ci = btn.getAttribute('data-ci');
+    pi = btn.getAttribute('data-pi');
+    if (ci !== null && pi !== null) {
+      loadSection(parseInt(ci, 10), parseInt(pi, 10));
+      return;
+    }
+
+    go = btn.getAttribute('data-go');
+    if (go !== null) {
+      goToQuestion(parseInt(go, 10));
+      return;
+    }
+
+    act = btn.getAttribute('data-act');
+    if (act === 'home') {
+      renderHome();
+      return;
+    }
+    if (act === 'jump') {
+      openJumpModal();
+      return;
+    }
+    if (act === 'exp') {
+      openExpModal();
+      return;
+    }
+    if (act === 'reveal') {
+      state.results[curIdx] = [];
+      saveProgress();
+      renderQuestion();
+      return;
+    }
+    if (act === 'check') {
+      state.results[curIdx] = pendingSel.slice(0);
+      pendingSel = [];
+      saveProgress();
+      renderQuestion();
+      return;
+    }
+    if (act === 'reset') {
+      if (!resetArmed) {
+        resetArmed = true;
+        renderQuestion();
+      } else {
+        state.results = {};
+        saveProgress();
+        curIdx = 0;
+        pendingSel = [];
+        resetArmed = false;
+        renderQuestion();
+      }
+      return;
+    }
+
+    opt = btn.getAttribute('data-opt');
+    if (opt !== null) {
+      q = state.questions[curIdx];
+      if (state.results[curIdx] !== undefined) return;
+      if (!isOpenQuestion(q) && q.a.length > 1) {
+        pos = indexOfItem(pendingSel, opt);
+        if (pos !== -1) pendingSel.splice(pos, 1);
+        else pendingSel.push(opt);
+        renderQuestion();
+      } else {
+        state.results[curIdx] = [opt];
+        saveProgress();
+        renderQuestion();
+      }
+    }
+  };
+
+  modalBody.onclick = function (e) {
+    var ev = e || window.event;
+    var btn = findButton(ev.target || ev.srcElement);
+    var jumpIdx;
+    if (!btn) return;
+    jumpIdx = btn.getAttribute('data-jump');
+    if (jumpIdx !== null) {
+      closeModal();
+      goToQuestion(parseInt(jumpIdx, 10));
+    }
+  };
+
+  window.onresize = function () {
+    if (state) fitQuestionImage();
+  };
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
